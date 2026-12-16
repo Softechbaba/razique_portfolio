@@ -382,8 +382,8 @@ export function Journey() {
               />
               <motion.div
                 className="t-card"
-                initial={{ opacity: 0, x: i % 2 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 50, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.9, ease }}
               >
