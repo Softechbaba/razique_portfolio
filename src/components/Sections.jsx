@@ -402,7 +402,8 @@ export function Journey() {
 }
 
 /* ---------------- Conferences (map with flight arcs) ---------------- */
-const VB = { x: 400, y: 18, w: 440, h: 220 }
+const VB_WIDE = { x: 400, y: 18, w: 440, h: 220 }
+const VB_PHONE = { x: 430, y: 35, w: 340, h: 190 }
 function arc([x1, y1], [x2, y2]) {
   const mx = (x1 + x2) / 2
   const my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.28
@@ -412,6 +413,14 @@ function arc([x1, y1], [x2, y2]) {
 export function Conferences() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-100px' })
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 600px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)')
+    const on = () => setPhone(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  const VB = phone ? VB_PHONE : VB_WIDE
   const pairs = []
   for (let i = 0; i < dots.length; i += 2) {
     const x = dots[i]
@@ -482,10 +491,10 @@ export function Conferences() {
                 <animate attributeName="r" values="4;14" dur="2s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values=".7;0" dur="2s" repeatCount="indefinite" />
               </circle>
-              <text className="city-label" x={home.pos[0] + 9} y={home.pos[1] + 14} style={{ fontSize: 9 }}>
+              <text className="city-label" x={home.pos[0] - 9} y={home.pos[1] + 14} textAnchor="end" style={{ fontSize: 9 }}>
                 {home.city}
               </text>
-              <text className="city-sub" x={home.pos[0] + 9} y={home.pos[1] + 22} style={{ fontSize: 5.5 }}>
+              <text className="city-sub" x={home.pos[0] - 9} y={home.pos[1] + 22} textAnchor="end" style={{ fontSize: 5.5 }}>
                 Home base
               </text>
             </g>

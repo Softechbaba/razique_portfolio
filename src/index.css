@@ -535,6 +535,10 @@ section {
 }
 .rotator span {
   grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.rotator-sizer {
+  visibility: hidden;
 }
 .hero-cta {
   display: flex;
@@ -1490,4 +1494,249 @@ footer {
 .hero-canvas {
   -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000 70%);
   mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000 70%);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  .container {
+    width: calc(100% - 40px);
+  }
+  section {
+    padding: 80px 0;
+  }
+  .section-head {
+    margin-bottom: 40px;
+    gap: 24px;
+  }
+  .section-head > div:first-child {
+    flex-basis: 100%;
+  }
+  .lead {
+    font-size: 17px;
+    margin-top: 0;
+  }
+  .h2 {
+    font-size: clamp(36px, 11vw, 52px);
+  }
+  .nav {
+    padding: 16px 0;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .hero {
+    min-height: auto;
+    padding: 110px 0 70px;
+  }
+  .hero-grid {
+    gap: 30px;
+  }
+  .hero-kicker {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .hero h1 {
+    font-size: clamp(60px, 19vw, 96px);
+    margin: 22px 0 22px;
+  }
+  .hero h1 .dr {
+    font-size: 0.3em;
+  }
+  .hero-sub {
+    font-size: 17px;
+  }
+  .hero-sub br {
+    display: none;
+  }
+  .hero-cta {
+    margin-top: 30px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta .magnetic,
+  .hero-cta .btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .portrait-wrap {
+    width: min(320px, 86%);
+  }
+  .portrait-frame {
+    inset: -10px;
+  }
+  .badge-rot {
+    left: -24px;
+    width: 96px;
+    height: 96px;
+  }
+  .badge-rot .pi {
+    font-size: 26px;
+  }
+  .marquee {
+    padding: 22px 0;
+  }
+  .about-text p {
+    font-size: 17px;
+  }
+  .about-text p:first-child {
+    font-size: 22px;
+  }
+  .stats {
+    margin-top: 60px;
+  }
+  .stat {
+    padding: 26px 12px 26px 0;
+  }
+  .stat + .stat {
+    padding-left: 16px;
+  }
+  .stat:nth-child(3) {
+    border-top: 1px solid var(--line);
+  }
+  .stat:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+  .stat-num {
+    font-size: 48px;
+  }
+  .phillips {
+    width: 100%;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+  .filters button {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+  .filters button .count {
+    margin-left: 3px;
+  }
+  .pubs {
+    gap: 16px;
+  }
+  .pub {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .pub h3,
+  .pub.featured h3 {
+    font-size: 22px;
+  }
+  .pub-top {
+    margin-bottom: 16px;
+  }
+  .pub-foot {
+    padding-top: 20px;
+  }
+  .teach-card {
+    padding: 26px 20px;
+    border-radius: 22px;
+  }
+  .teach-card h3 {
+    font-size: 25px;
+    max-width: none;
+    padding-right: 60px;
+  }
+  .teach-card .big-index {
+    font-size: 90px;
+    right: 14px;
+  }
+  .course-list li {
+    font-size: 15px;
+    gap: 12px;
+  }
+  .lvl {
+    flex: none;
+  }
+  .t-item {
+    padding: 14px 0 14px 34px;
+  }
+  .t-card {
+    padding: 20px;
+  }
+  .t-card h3 {
+    font-size: 22px;
+  }
+  .t-node {
+    top: 36px;
+  }
+  .conf-map {
+    border-radius: 20px;
+  }
+  .conf-card {
+    padding: 22px;
+    gap: 16px;
+  }
+  .conf-card h3 {
+    font-size: 21px;
+  }
+  .honor-list {
+    padding: 6px 20px;
+  }
+  .honor {
+    grid-template-columns: 58px 1fr;
+    gap: 14px;
+    padding: 20px 0;
+  }
+  .honor h3 {
+    font-size: 22px;
+  }
+  .toolbox {
+    padding: 26px 20px;
+  }
+  .tool {
+    font-size: 24px;
+    margin-right: 16px;
+  }
+  .contact-big {
+    font-size: clamp(48px, 15vw, 80px);
+    margin: 24px 0 36px;
+  }
+  .email-big {
+    font-size: clamp(17px, 5.6vw, 24px);
+    word-break: break-all;
+  }
+  .contact-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 36px;
+  }
+  .contact-actions .magnetic,
+  .contact-actions .btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .contact-actions .btn {
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mobile-menu a {
+    font-size: 38px;
+  }
+}
+@media (max-width: 360px) {
+  .contact-actions {
+    grid-template-columns: 1fr;
+  }
+  .filters button {
+    font-size: 12px;
+  }
 }

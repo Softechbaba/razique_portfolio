@@ -34,7 +34,12 @@ function Rotator() {
   }, [])
   return (
     <span className="rotator">
-      <AnimatePresence mode="wait" initial={false}>
+      {topics.map((t) => (
+        <span key={t} className="rotator-sizer" aria-hidden="true">
+          {t}
+        </span>
+      ))}
+      <AnimatePresence initial={false}>
         <motion.span
           key={i}
           initial={{ y: '100%', opacity: 0 }}
