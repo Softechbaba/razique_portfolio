@@ -1743,3 +1743,235 @@ footer {
     font-size: 12px;
   }
 }
+
+/* ---------- Revisions (Dec 2026) ---------- */
+.about-center {
+  max-width: 900px;
+  text-align: center;
+}
+.about-mark {
+  display: block;
+  font-family: var(--serif);
+  font-size: 120px;
+  line-height: 0.6;
+  color: var(--gold);
+  margin-bottom: 20px;
+  height: 60px;
+}
+.about-center p {
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.9vw, 23px);
+  line-height: 1.7;
+  color: var(--ink);
+  margin-bottom: 26px;
+  font-weight: 350;
+}
+.about-center p + p {
+  color: var(--ink-2);
+}
+.research {
+  padding-top: 120px;
+}
+.status.future {
+  color: var(--gold);
+}
+.pub.future,
+.pub:has(.status.future) {
+  min-height: 0;
+  border-style: dashed;
+}
+
+.teach-grid {
+  grid-template-columns: 1.35fr 1fr;
+  align-items: start;
+}
+.fb-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 16%, transparent), color-mix(in srgb, var(--gold) 3%, transparent));
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.fb-score {
+  font-family: var(--serif);
+  font-size: clamp(48px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fb-score small {
+  font-size: 0.4em;
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+.fb-caption {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: var(--size);
+  line-height: 1;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.stars-bg {
+  color: var(--line);
+  color: color-mix(in srgb, var(--ink-3) 40%, transparent);
+}
+.stars-fg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  color: var(--gold);
+}
+.fb-list li {
+  display: block;
+  padding: 18px 0;
+}
+.fb-list li:hover {
+  padding-left: 0;
+  color: inherit;
+}
+.fb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fb-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.fb-top {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #0a0e1a;
+  font-weight: 600;
+}
+.fb-val {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.fb-val small {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-left: 2px;
+}
+.fb-na {
+  font-size: 13px;
+  color: var(--ink-3);
+  font-style: italic;
+  white-space: nowrap;
+}
+.fb-bar {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--card-strong);
+  overflow: hidden;
+}
+.fb-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+}
+
+.conf-card {
+  display: block;
+}
+
+.tool.plain,
+.tool.plain:nth-child(even) {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.contact-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  margin-top: 40px;
+}
+.contact-lines > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.contact-label {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.btn-wa:hover {
+  color: #fff;
+  border-color: #25d366;
+}
+.btn-wa::before {
+  background: #25d366;
+}
+
+@media (max-width: 1020px) {
+  .teach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .about-mark {
+    font-size: 90px;
+    height: 44px;
+  }
+  .about-center p {
+    font-size: 18px;
+  }
+  .research {
+    padding-top: 90px;
+  }
+  .fb-hero {
+    gap: 16px;
+    padding: 18px;
+  }
+  .fb-val {
+    font-size: 24px;
+  }
+  .contact-lines {
+    gap: 26px;
+    margin-top: 28px;
+  }
+  .contact-actions .magnetic:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .filters button .count {
+    display: none;
+  }
+  .filters button {
+    font-size: 12.5px;
+    padding: 10px 4px;
+  }
+}
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 22px;
+  }
+}

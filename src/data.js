@@ -6,7 +6,10 @@ export const profile = {
   affiliation: 'KIIT School of Management, Bhubaneswar',
   phd: 'Ph.D., Indian Institute of Management Kashipur',
   email: 'raziqueanwar17@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/razique-anwar-0777a122a',
+  linkedin: 'https://www.linkedin.com/in/dr-razique0777a122a',
+  phone: '+91 75410 94029',
+  phoneHref: 'tel:+917541094029',
+  whatsapp: 'https://wa.me/917541094029',
   cv: 'Razique_Anwar_CV.pdf',
   photo: 'img/razique.jpg',
   interests: [
@@ -20,18 +23,10 @@ export const profile = {
     'Indian Economy',
   ],
   bio: [
-    'I am an Assistant Professor at KIIT School of Management, Bhubaneswar. I earned my Ph.D. in Management with a specialization in Economics from the Indian Institute of Management Kashipur in 2025.',
-    'My research sits at the intersection of macroeconomics and econometrics. I study how monetary policy shapes inflation, especially food inflation in India, and what the Phillips curve tells us about inflation targeting in India and in economies around the world.',
-    'Alongside research, I teach macroeconomics, business economics and financial time series analysis to MBA and BBA students, and I review for academic journals.',
+    'I am a dedicated academician with a Ph.D. in Management, with specialization in Economics from the Indian Institute of Management (IIM) Kashipur. I hold double masters with M.B.A. from KIIT School of Management, and M.A. in Economics from IGNOU Delhi. Additionally, I qualified UGC NET JRF in Management in 2017, and UGC NET in Economics in 2022. I have a proven track record as a lecturer, having taught postgraduate and undergraduate courses in Macroeconomics and Managerial Economics at Jamshedpur Workers’ College, Kolhan University. I have published several research papers in reputed ABDC indexed journals, like the “Indian Economic Journal”, “Review of Development Economics” and the “Australian Economic Papers”. I am also an accomplished conference presenter, having participated in international events such as the Warsaw International Economic Meeting 2023 at the University of Warsaw, Poland and the Global Conference on Research in Social Sciences 2024 at the University of Liverpool, United Kingdom. I have strong technical skills in econometric analysis and am proficient in software tools such as STATA, and LaTeX.',
+    'In addition to my academic pursuits, I am always committed to mentoring students and fostering a collaborative learning environment. I am passionate about contributing to the development of economic policies that address contemporary challenges in India.',
   ],
 }
-
-export const stats = [
-  { value: 5, suffix: '', label: 'Peer-reviewed publications' },
-  { value: 2, suffix: '', label: 'International conferences' },
-  { value: 87, suffix: '', label: 'Inflation-targeting economies studied' },
-  { value: 2014, suffix: '', label: 'Teaching since', plain: true },
-]
 
 export const publications = [
   {
@@ -59,7 +54,7 @@ export const publications = [
   {
     title: 'A Study on Dynamics of Food Inflation in India',
     coauthors: 'with Atulan Guha',
-    journal: 'The Indian Economic Journal, 71(5), 783–804',
+    journal: 'The Indian Economic Journal',
     year: 2023,
     status: 'published',
     rank: ['ABDC B'],
@@ -70,18 +65,18 @@ export const publications = [
   {
     title: 'Macroeconomic Challenges in India and Response of Policymakers & Alternatives in the Context of COVID-19 Crisis',
     coauthors: 'with Sandeep Kumar',
-    journal: 'ISBR Management Journal, 8(01), 38–53',
+    journal: 'ISBR Management Journal',
     year: 2023,
     status: 'published',
     rank: [],
-    doi: null,
+    doi: 'https://www.isbr.in/journal-pdf/VOL08_ISS01/VOL8_ISSUE1_05.pdf',
     tags: ['Macroeconomic Policy', 'COVID-19'],
     cite: 'Anwar, R. and Kumar, S. (2023). Macroeconomic Challenges in India and Response of Policymakers & Alternatives in the Context of COVID-19 Crisis. 8(01), 38-53. DOI: 10.52184/isbrmj.v8i01.000',
   },
   {
     title: 'Determinants of Dividend Policy: An Empirical Investigation of Indian Companies Using Panel Data Estimation Technique',
     coauthors: 'with Sandeep Kumar',
-    journal: 'Indian Journal of Finance and Banking, 10(1), 54–60',
+    journal: 'Indian Journal of Finance and Banking',
     year: 2022,
     status: 'published',
     rank: [],
@@ -104,23 +99,31 @@ export const publications = [
   },
 ]
 
+export const futureResearch = [
+  'The Effect of Monetary Policy on Food Inflation in India at a Disaggregated Level',
+  'The Role of Employment Elasticity of Labor in New-Keynesian Phillips Curve Modelling: A Multi-country Analysis',
+  'Analysing the Effect of Money Supply on Food Prices: Evidence from India',
+  'Monetary Policy and Economic Growth in Emerging Markets: Evidence from Inflation Targeting Economies',
+]
+
 export const teaching = [
   {
     place: 'KIIT School of Management',
     role: 'Assistant Professor',
-    period: '2025 – present',
+    period: 'July 2025 – present',
+    // latest student feedback, out of 5 (null = not available yet)
     courses: [
-      { name: 'Macroeconomics', level: 'MBA' },
-      { name: 'Economic Environment for Financial Markets', level: 'MBA' },
-      { name: 'Financial Time Series and Analysis', level: 'MBA' },
-      { name: 'Business Economics', level: 'BBA' },
-      { name: 'Indian Economy', level: 'BBA' },
+      { name: 'Macroeconomics', level: 'MBA', rating: 4.1 },
+      { name: 'Economic Environment for Financial Markets', level: 'MBA', rating: 4.2 },
+      { name: 'Financial Time Series and Analysis', level: 'MBA', rating: null },
+      { name: 'Business Economics', level: 'BBA', rating: 4.2 },
+      { name: 'Indian Economy', level: 'BBA', rating: 4.16 },
     ],
   },
   {
     place: "Jamshedpur Workers' College",
     role: 'Lecturer',
-    period: '2014 – 2017',
+    period: 'Sep 2014 – Dec 2017',
     courses: [
       { name: 'Macroeconomics', level: 'MBA' },
       { name: 'Managerial Economics', level: 'MBA' },
@@ -135,14 +138,14 @@ export const journey = [
     kind: 'work',
     title: 'Assistant Professor',
     place: 'KIIT School of Management, Bhubaneswar',
-    text: 'Teaching macroeconomics, financial time series and the Indian economy to MBA and BBA students.',
+    text: '',
   },
   {
     year: '2025',
     kind: 'edu',
     title: 'Ph.D. in Management (Economics)',
     place: 'Indian Institute of Management Kashipur',
-    text: 'Thesis on inflation and monetary policy, supervised by Dr. Atulan Guha.',
+    text: '',
   },
   {
     year: '2020',
@@ -156,7 +159,7 @@ export const journey = [
     kind: 'work',
     title: 'Lecturer',
     place: "Jamshedpur Workers' College, Jamshedpur",
-    text: 'Lectured in the MBA programme and organised seminars and workshops on economics.',
+    text: '',
   },
   {
     year: '2013',
@@ -196,11 +199,11 @@ export const home = { city: 'Bhubaneswar', pos: [738, 166] }
 
 export const honors = [
   { year: '2017', title: 'UGC-JRF', text: 'Junior Research Fellowship in Management' },
-  { year: '2019', title: 'UGC-NET', text: 'National Eligibility Test in Economics' },
-  { year: '2022', title: 'UGC-NET', text: 'National Eligibility Test in Economics, again' },
+  { year: '2019', title: 'UGC-NET', text: 'National Eligibility Test in Economics (For Assistant Professor)' },
+  { year: '2022', title: 'UGC-NET', text: 'National Eligibility Test in Economics (For Assistant Professor)' },
 ]
 
-export const toolkit = ['Stata', 'R', 'LaTeX', 'Panel Data', 'Time Series', 'Econometrics']
+export const toolkit = ['Stata', 'R', 'Latex', 'Excel']
 
 export const service = [
   'Teaching',

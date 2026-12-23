@@ -13,8 +13,8 @@ import {
 } from 'framer-motion'
 import { Reveal, SplitHeading, Eyebrow } from './Reveal'
 import Magnetic from './Magnetic'
-import { Star, External, Quote, Plus, Medal, Mail, LinkedIn, Download, Copy, Check, ArrowUp } from './Icons'
-import { profile, stats, publications, teaching, journey, conferences, home, honors, toolkit, service } from '../data'
+import { Star, External, Quote, Plus, Medal, Mail, LinkedIn, Copy, Check, ArrowUp, Phone, WhatsApp } from './Icons'
+import { profile, publications, futureResearch, teaching, journey, conferences, home, honors, toolkit, service } from '../data'
 import { dots, STEP } from '../mapdots'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -48,98 +48,21 @@ export function Marquee() {
   )
 }
 
-/* ---------------- Counter ---------------- */
-function Counter({ value, plain }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-50px' })
-  const [n, setN] = useState(plain ? value - 20 : 0)
-  useEffect(() => {
-    if (!inView) return
-    const c = animate(plain ? value - 20 : 0, value, { duration: 2.2, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) })
-    return () => c.stop()
-  }, [inView, value, plain])
-  return <span ref={ref}>{n}</span>
-}
-
 /* ---------------- About ---------------- */
 export function About() {
   return (
-    <section id="about">
-      <div className="container">
-        <div className="about-grid">
-          <div>
-            <Eyebrow>About</Eyebrow>
-            <SplitHeading text="Reading the economy" em="through its prices." />
-            <Reveal delay={0.2}>
-              <div className="interests">
-                {profile.interests.map((t) => (
-                  <span className="chip" key={t}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-          <div className="about-text">
-            {profile.bio.map((p, i) => (
-              <Reveal key={i} delay={i * 0.12}>
-                <p>{p}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-        <div className="stats">
-          {stats.map((s, i) => (
-            <Reveal className="stat" key={s.label} delay={i * 0.1}>
-              <div className="stat-num">
-                <Counter value={s.value} plain={s.plain} />
-              </div>
-              <div className="stat-label">{s.label}</div>
-            </Reveal>
-          ))}
-        </div>
+    <section id="about" className="about">
+      <div className="container about-center">
+        <Reveal>
+          <span className="about-mark" aria-hidden="true">“</span>
+        </Reveal>
+        {profile.bio.map((p, i) => (
+          <Reveal key={i} delay={i * 0.12}>
+            <p>{p}</p>
+          </Reveal>
+        ))}
       </div>
     </section>
-  )
-}
-
-/* ---------------- Phillips curve illustration ---------------- */
-const scatter = Array.from({ length: 34 }, (_, i) => {
-  const u = 0.08 + ((i * 37) % 100) / 115
-  const pi = 0.9 / (u * 3 + 0.35) - 0.25 + (((i * 53) % 17) - 8) / 70
-  return [20 + u * 290, 200 - Math.max(0.05, Math.min(1.9, pi)) * 95]
-})
-const curve = Array.from({ length: 40 }, (_, i) => {
-  const u = 0.06 + i / 42
-  const pi = 0.9 / (u * 3 + 0.35) - 0.25
-  return `${i ? 'L' : 'M'}${(20 + u * 290).toFixed(1)},${(200 - pi * 95).toFixed(1)}`
-}).join(' ')
-
-function Phillips() {
-  return (
-    <motion.svg className="phillips" viewBox="0 0 330 230" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
-      <line x1="20" y1="10" x2="20" y2="205" stroke="var(--line)" />
-      <line x1="20" y1="205" x2="320" y2="205" stroke="var(--line)" />
-      <text x="24" y="16">INFLATION π</text>
-      <text x="318" y="222" textAnchor="end">UNEMPLOYMENT u</text>
-      {scatter.map(([x, y], i) => (
-        <motion.circle
-          key={i}
-          cx={x}
-          cy={y}
-          r="3"
-          fill="var(--teal)"
-          variants={{ hidden: { opacity: 0, scale: 0 }, show: { opacity: 0.75, scale: 1, transition: { delay: 0.2 + i * 0.03 } } }}
-        />
-      ))}
-      <motion.path
-        d={curve}
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2.2"
-        variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 1.8, delay: 0.9, ease } } }}
-      />
-    </motion.svg>
   )
 }
 
@@ -176,12 +99,12 @@ function PubCard({ p, featured, wide, onCite }) {
       transition={{ duration: 0.6, ease }}
     >
       <div className="pub-top">
-        <span className="pub-year">{p.year ?? 'Working paper'}</span>
-        <span className={`status ${p.status}`}>{p.status === 'published' ? 'Published' : 'Under review'}</span>
+        <span className="pub-year">{p.year ?? (p.status === 'future' ? 'Upcoming' : 'Working paper')}</span>
+        <span className={`status ${p.status}`}>{{ published: 'Published', review: 'Under review', future: 'Future research' }[p.status]}</span>
       </div>
       <h3>{p.title}</h3>
-      <div className="pub-co">{p.coauthors}</div>
-      <div className="pub-journal">{p.journal}</div>
+      {p.coauthors && <div className="pub-co">{p.coauthors}</div>}
+      {p.journal && <div className="pub-journal">{p.journal}</div>}
       <AnimatePresence initial={false}>
         {open && p.abstract && (
           <motion.p
@@ -195,6 +118,7 @@ function PubCard({ p, featured, wide, onCite }) {
           </motion.p>
         )}
       </AnimatePresence>
+      {p.status !== 'future' && (
       <div className="pub-foot">
         <div className="ranks">
           {p.rank.map((r) => (
@@ -224,6 +148,7 @@ function PubCard({ p, featured, wide, onCite }) {
           )}
         </div>
       </div>
+      )}
     </motion.article>
   )
 }
@@ -232,14 +157,16 @@ function PubCard({ p, featured, wide, onCite }) {
 export function Research() {
   const [filter, setFilter] = useState('all')
   const [toast, setToast] = useState(false)
+  const future = futureResearch.map((title) => ({ title, status: 'future', year: null, rank: [], tags: [] }))
+  const order = { published: 0, review: 1, future: 2 }
+  const all = [...publications, ...future].sort((a, b) => order[a.status] - order[b.status])
   const tabs = [
-    ['all', 'All work', publications.length],
-    ['published', 'Published', publications.filter((p) => p.status === 'published').length],
-    ['review', 'Under review', publications.filter((p) => p.status === 'review').length],
-  ]
-  // the paper under review at Oxford Economic Papers is shown first, as the featured card
-  const ordered = [...publications].sort((a, b) => (a.status === 'review' ? -1 : b.status === 'review' ? 1 : 0))
-  const list = ordered.filter((p) => filter === 'all' || p.status === filter)
+    ['all', 'All work'],
+    ['published', 'Published'],
+    ['future', 'Future Research'],
+    ['review', 'Under review'],
+  ].map(([k, label]) => [k, label, k === 'all' ? all.length : all.filter((p) => p.status === k).length])
+  const list = filter === 'all' ? all : all.filter((p) => p.status === filter)
 
   const cite = async (text) => {
     try {
@@ -254,22 +181,6 @@ export function Research() {
   return (
     <section id="research" className="research">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <Eyebrow>Research</Eyebrow>
-            <SplitHeading text="Inflation, policy" em="and the evidence." />
-            <Reveal delay={0.2}>
-              <p className="lead">
-                Peer-reviewed work on how monetary policy moves prices in India, and what the Phillips curve says about inflation targeting
-                across the world.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}>
-            <Phillips />
-          </Reveal>
-        </div>
-
         <Reveal>
           <div className="filters" role="tablist">
             {tabs.map(([k, label, count]) => (
@@ -287,7 +198,7 @@ export function Research() {
         <motion.div layout className="pubs">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
-              <PubCard key={p.title} p={p} featured={i === 0 && p.status === 'review'} wide={i === list.length - 1 && (list.length - (list[0].status === 'review' ? 1 : 0)) % 2 === 1 && !(i === 0 && p.status === 'review')} onCite={cite} />
+              <PubCard key={p.title} p={p} wide={list.length % 2 === 1 && i === list.length - 1} onCite={cite} />
             ))}
           </AnimatePresence>
         </motion.div>
@@ -305,44 +216,122 @@ export function Research() {
 }
 
 /* ---------------- Teaching ---------------- */
+function Stars({ value, size = 16 }) {
+  return (
+    <span className="stars" style={{ '--size': `${size}px` }} aria-label={`${value} out of 5`}>
+      <span className="stars-bg">★★★★★</span>
+      <motion.span
+        className="stars-fg"
+        initial={{ width: 0 }}
+        whileInView={{ width: `${(value / 5) * 100}%` }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.4, delay: 0.3, ease }}
+      >
+        ★★★★★
+      </motion.span>
+    </span>
+  )
+}
+
+function ScoreCounter({ value }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (!inView) return
+    const c = animate(0, value, { duration: 1.8, ease: [0.16, 1, 0.3, 1], onUpdate: setN })
+    return () => c.stop()
+  }, [inView, value])
+  return <span ref={ref}>{n.toFixed(2)}</span>
+}
+
+function Feedback({ courses }) {
+  const rated = courses.filter((c) => c.rating != null)
+  const avg = rated.reduce((a, c) => a + c.rating, 0) / rated.length
+  const best = Math.max(...rated.map((c) => c.rating))
+  return (
+    <>
+      <div className="fb-hero">
+        <div className="fb-score">
+          <ScoreCounter value={avg} />
+          <small>/5</small>
+        </div>
+        <div>
+          <Stars value={avg} size={22} />
+          <div className="fb-caption">Average student feedback across {rated.length} rated courses</div>
+        </div>
+      </div>
+      <motion.ul
+        className="course-list fb-list"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ staggerChildren: 0.1, delayChildren: 0.2 }}
+      >
+        {courses.map((c) => (
+          <motion.li key={c.name} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}>
+            <div className="fb-row">
+              <span className="fb-name">
+                {c.name}
+                <span className="lvl">{c.level}</span>
+                {c.rating === best && <span className="fb-top">Top rated</span>}
+              </span>
+              {c.rating != null ? (
+                <span className="fb-val">
+                  {c.rating.toFixed(c.rating * 10 % 1 ? 2 : 1)}
+                  <small>/5</small>
+                </span>
+              ) : (
+                <span className="fb-na">Not available</span>
+              )}
+            </div>
+            {c.rating != null && (
+              <div className="fb-bar">
+                <motion.i
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${(c.rating / 5) * 100}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, delay: 0.3, ease }}
+                />
+              </div>
+            )}
+          </motion.li>
+        ))}
+      </motion.ul>
+    </>
+  )
+}
+
 export function Teaching() {
   return (
     <section id="teaching">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <Eyebrow>Teaching</Eyebrow>
-            <SplitHeading text="In the" em="classroom." />
-          </div>
-          <Reveal delay={0.15}>
-            <p className="lead">
-              Courses in macroeconomics, business economics and financial econometrics for MBA and BBA students, with seminars and workshops
-              on current economic questions.
-            </p>
-          </Reveal>
-        </div>
         <div className="teach-grid">
           {teaching.map((t, i) => (
-            <Reveal className="teach-card" key={t.place} delay={i * 0.15}>
+            <Reveal className={`teach-card${t.courses.some((c) => c.rating != null) ? ' has-fb' : ''}`} key={t.place} delay={i * 0.15}>
               <span className="big-index">0{i + 1}</span>
               <h3>{t.place}</h3>
               <div className="teach-meta">
                 <b>{t.role}</b> · {t.period}
               </div>
-              <motion.ul
-                className="course-list"
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ staggerChildren: 0.08, delayChildren: 0.3 }}
-              >
-                {t.courses.map((c) => (
-                  <motion.li key={c.name} variants={{ hidden: { opacity: 0, x: -20 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease } } }}>
-                    {c.name}
-                    <span className="lvl">{c.level}</span>
-                  </motion.li>
-                ))}
-              </motion.ul>
+              {t.courses.some((c) => c.rating != null) ? (
+                <Feedback courses={t.courses} />
+              ) : (
+                <motion.ul
+                  className="course-list"
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ staggerChildren: 0.08, delayChildren: 0.3 }}
+                >
+                  {t.courses.map((c) => (
+                    <motion.li key={c.name} variants={{ hidden: { opacity: 0, x: -20 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease } } }}>
+                      {c.name}
+                      <span className="lvl">{c.level}</span>
+                    </motion.li>
+                  ))}
+                </motion.ul>
+              )}
             </Reveal>
           ))}
         </div>
@@ -365,13 +354,13 @@ export function Journey() {
             <SplitHeading text="Education &" em="experience." />
           </div>
           <Reveal delay={0.15}>
-            <p className="lead">From economics at St. Xavier's, Ranchi to a doctorate at IIM Kashipur and a faculty role at KIIT.</p>
+            <p className="lead">Graduation from St. Xavier’s College, Ranchi, to a faculty position in Economics at KIIT University, Bhubaneswar.</p>
           </Reveal>
         </div>
         <div className="timeline" ref={ref}>
           <div className="timeline-rail" />
           <motion.div className="timeline-fill" style={{ scaleY }} />
-          {journey.map((j, i) => (
+          {journey.map((j) => (
             <div className="t-item" key={j.title + j.year}>
               <motion.span
                 className={`t-node ${j.kind}`}
@@ -428,15 +417,15 @@ export function Conferences() {
     if (x >= VB.x - STEP && x <= VB.x + VB.w + STEP && y >= VB.y - STEP && y <= VB.y + VB.h + STEP) pairs.push([x, y])
   }
   return (
-    <section id="talks">
+    <section id="conferences">
       <div className="container">
         <div className="section-head">
           <div>
             <Eyebrow>Conferences</Eyebrow>
-            <SplitHeading text="Presenting" em="abroad." />
+            <SplitHeading text="Conferences" em="abroad." />
           </div>
           <Reveal delay={0.15}>
-            <p className="lead">Research presented at international meetings in Poland and the United Kingdom.</p>
+            <p className="lead">Research presented at international meetings at the University of Warsaw, Warsaw, Poland and the University of Liverpool, Liverpool, United Kingdom.</p>
           </Reveal>
         </div>
 
@@ -502,23 +491,14 @@ export function Conferences() {
         </Reveal>
 
         <div className="conf-cards">
-          {conferences.map((c, i) => {
-            const [d, , m, y] = c.date.replace('–', ' – ').split(' ')
-            return (
-              <Reveal className="conf-card" key={c.name} delay={i * 0.12}>
-                <div className="conf-date">
-                  <b>{d}</b>
-                  <span>{m.slice(0, 3)} {y}</span>
-                </div>
-                <div>
-                  <h3>{c.name}</h3>
-                  <p>
-                    {c.host} · {c.city} · {c.date}
-                  </p>
-                </div>
-              </Reveal>
-            )
-          })}
+          {conferences.map((c, i) => (
+            <Reveal className="conf-card" key={c.name} delay={i * 0.12}>
+              <h3>{c.name}</h3>
+              <p>
+                {c.host} · {c.city}
+              </p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -533,7 +513,7 @@ export function Honors() {
         <div className="section-head">
           <div>
             <Eyebrow>Recognition & skills</Eyebrow>
-            <SplitHeading text="Credentials &" em="craft." />
+            <SplitHeading text="Credentials &" em="expertise." />
           </div>
         </div>
         <div className="honors-grid">
@@ -560,7 +540,7 @@ export function Honors() {
             <h4>Toolkit</h4>
             <div>
               {toolkit.map((t) => (
-                <span className="tool" key={t}>
+                <span className="tool plain" key={t}>
                   {t}
                 </span>
               ))}
@@ -597,12 +577,20 @@ export function Contact({ scrollTo }) {
       <section id="contact" className="contact">
         <div className="container">
           <Eyebrow>Contact</Eyebrow>
-          <SplitHeading className="contact-big" text="Let's talk" em="economics." />
-          <Reveal delay={0.2}>
-            <a className="email-big" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
-          </Reveal>
+          <div className="contact-lines">
+            <Reveal delay={0.1}>
+              <span className="contact-label">Email</span>
+              <a className="email-big" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <span className="contact-label">Phone & WhatsApp</span>
+              <a className="email-big" href={profile.phoneHref}>
+                {profile.phone}
+              </a>
+            </Reveal>
+          </div>
           <Reveal delay={0.3} className="contact-actions">
             <Magnetic>
               <a className="btn btn-primary" href={`mailto:${profile.email}`}>
@@ -615,13 +603,18 @@ export function Contact({ scrollTo }) {
               </button>
             </Magnetic>
             <Magnetic>
-              <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
-                <LinkedIn /> LinkedIn
+              <a className="btn" href={profile.phoneHref}>
+                <Phone /> Call
               </a>
             </Magnetic>
             <Magnetic>
-              <a className="btn" href={profile.cv} target="_blank" rel="noreferrer">
-                <Download /> Download CV
+              <a className="btn btn-wa" href={profile.whatsapp} target="_blank" rel="noreferrer">
+                <WhatsApp /> WhatsApp
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+                <LinkedIn /> LinkedIn
               </a>
             </Magnetic>
           </Reveal>

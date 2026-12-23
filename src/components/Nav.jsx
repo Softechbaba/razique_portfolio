@@ -7,7 +7,7 @@ export const links = [
   ['research', 'Research'],
   ['teaching', 'Teaching'],
   ['journey', 'Journey'],
-  ['talks', 'Talks'],
+  ['conferences', 'Conferences'],
   ['contact', 'Contact'],
 ]
 
@@ -53,7 +53,7 @@ export default function Nav({ theme, toggleTheme, scrollTo }) {
         <div className="container nav-inner">
           <a href="#top" className="brand" onClick={(e) => go(e, 'top')}>
             <span className="brand-mark">RA</span>
-            <span>Razique Anwar</span>
+            <span>Dr. Razique Anwar</span>
           </a>
           <ul className="nav-links">
             {links.map(([id, label]) => (
