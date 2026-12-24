@@ -1975,3 +1975,53 @@ footer {
     border-radius: 22px;
   }
 }
+
+/* ---------- Revisions (24 Dec) ---------- */
+/* no italics anywhere */
+*,
+*::before,
+*::after {
+  font-style: normal !important;
+}
+.about-center p {
+  text-align: justify;
+}
+.toolbox h4 + div {
+  margin-bottom: 0;
+}
+a.hero-kicker {
+  transition: border-color 0.3s, color 0.3s;
+}
+a.hero-kicker:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 600px) {
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    font-size: 12.5px;
+  }
+}
+.toolbox {
+  display: flex;
+  flex-direction: column;
+}
+.toolbox h4 + div {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 14px 34px;
+}
+.toolbox .tool {
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin: 0;
+  line-height: 1.2;
+}

@@ -6,47 +6,14 @@ import {
   animate,
   useScroll,
   useSpring,
-  useTransform,
-  useMotionValue,
-  useVelocity,
-  useAnimationFrame,
 } from 'framer-motion'
 import { Reveal, SplitHeading, Eyebrow } from './Reveal'
 import Magnetic from './Magnetic'
-import { Star, External, Quote, Plus, Medal, Mail, LinkedIn, Copy, Check, ArrowUp, Phone, WhatsApp } from './Icons'
-import { profile, publications, futureResearch, teaching, journey, conferences, home, honors, toolkit, service } from '../data'
+import { External, Quote, Plus, Medal, Mail, LinkedIn, Copy, Check, ArrowUp, Phone, WhatsApp } from './Icons'
+import { profile, publications, futureResearch, teaching, journey, conferences, home, honors, toolkit } from '../data'
 import { dots, STEP } from '../mapdots'
 
 const ease = [0.22, 1, 0.36, 1]
-
-/* ---------------- Marquee (speeds up with scroll velocity) ---------------- */
-export function Marquee() {
-  const base = useMotionValue(0)
-  const { scrollY } = useScroll()
-  const vel = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 })
-  const factor = useTransform(vel, [-2000, 0, 2000], [-4, 1, 4], { clamp: false })
-  const x = useTransform(base, (v) => `${((v % 50) - 50) % 50}%`)
-  const dir = useRef(1)
-  useAnimationFrame((_, delta) => {
-    const f = factor.get()
-    if (f < 0) dir.current = -1
-    else if (f > 0) dir.current = 1
-    base.set(base.get() - dir.current * 0.0018 * delta * (1 + Math.abs(f)))
-  })
-  const items = [...profile.interests, ...profile.interests]
-  return (
-    <div className="marquee" aria-hidden="true">
-      <motion.div className="marquee-track" style={{ x }}>
-        {items.map((t, i) => (
-          <span className="marquee-item" key={i}>
-            {t}
-            <Star />
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  )
-}
 
 /* ---------------- About ---------------- */
 export function About() {
@@ -161,7 +128,7 @@ export function Research() {
   const order = { published: 0, review: 1, future: 2 }
   const all = [...publications, ...future].sort((a, b) => order[a.status] - order[b.status])
   const tabs = [
-    ['all', 'All work'],
+    ['all', 'All works'],
     ['published', 'Published'],
     ['future', 'Future Research'],
     ['review', 'Under review'],
@@ -248,7 +215,6 @@ function ScoreCounter({ value }) {
 function Feedback({ courses }) {
   const rated = courses.filter((c) => c.rating != null)
   const avg = rated.reduce((a, c) => a + c.rating, 0) / rated.length
-  const best = Math.max(...rated.map((c) => c.rating))
   return (
     <>
       <div className="fb-hero">
@@ -274,7 +240,6 @@ function Feedback({ courses }) {
               <span className="fb-name">
                 {c.name}
                 <span className="lvl">{c.level}</span>
-                {c.rating === best && <span className="fb-top">Top rated</span>}
               </span>
               {c.rating != null ? (
                 <span className="fb-val">
@@ -351,7 +316,7 @@ export function Journey() {
         <div className="section-head">
           <div>
             <Eyebrow>Journey</Eyebrow>
-            <SplitHeading text="Education &" em="experience." />
+            <SplitHeading text="Education &" em="experience" />
           </div>
           <Reveal delay={0.15}>
             <p className="lead">Graduation from St. Xavier’s College, Ranchi, to a faculty position in Economics at KIIT University, Bhubaneswar.</p>
@@ -422,7 +387,7 @@ export function Conferences() {
         <div className="section-head">
           <div>
             <Eyebrow>Conferences</Eyebrow>
-            <SplitHeading text="Conferences" em="abroad." />
+            <SplitHeading text="Conferences" em="abroad" />
           </div>
           <Reveal delay={0.15}>
             <p className="lead">Research presented at international meetings at the University of Warsaw, Warsaw, Poland and the University of Liverpool, Liverpool, United Kingdom.</p>
@@ -513,7 +478,7 @@ export function Honors() {
         <div className="section-head">
           <div>
             <Eyebrow>Recognition & skills</Eyebrow>
-            <SplitHeading text="Credentials &" em="expertise." />
+            <SplitHeading text="Credentials &" em="expertise" />
           </div>
         </div>
         <div className="honors-grid">
@@ -542,14 +507,6 @@ export function Honors() {
               {toolkit.map((t) => (
                 <span className="tool plain" key={t}>
                   {t}
-                </span>
-              ))}
-            </div>
-            <h4>Academic work</h4>
-            <div className="interests" style={{ marginTop: 0 }}>
-              {service.map((s) => (
-                <span className="chip" key={s}>
-                  {s}
                 </span>
               ))}
             </div>

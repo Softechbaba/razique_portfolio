@@ -51,10 +51,10 @@ export default function Hero({ scrollTo }) {
       <div className="hero-glow" />
       <div className="container hero-grid">
         <motion.div style={{ y: yText, opacity: fade }}>
-          <motion.span className="hero-kicker" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease }}>
+          <motion.a className="hero-kicker" href={profile.ksom} target="_blank" rel="noreferrer" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease }}>
             <span className="live-dot" />
             {profile.title} · KIIT School of Management
-          </motion.span>
+          </motion.a>
           <h1>
             <span className="line">
               <motion.span className="dr" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: '0.4em' }} transition={{ duration: 1, delay: 0.4, ease }}>
@@ -66,7 +66,7 @@ export default function Hero({ scrollTo }) {
                 </motion.span>
               ))}
             </span>
-            <Chars text="Anwar." delay={0.7} className="italic" />
+            <Chars text="Anwar" delay={0.7} className="italic" />
           </h1>
           <motion.p className="hero-sub" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.1, ease }}>
             Assistant Professor (Economics) at <strong>KIIT School of Management</strong>.

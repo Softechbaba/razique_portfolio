@@ -5,7 +5,7 @@ import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import { Marquee, About, Research, Teaching, Journey, Conferences, Honors, Contact } from './components/Sections'
+import { About, Research, Teaching, Journey, Conferences, Honors, Contact } from './components/Sections'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -63,7 +63,6 @@ export default function App() {
           <Nav theme={theme} toggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} scrollTo={scrollTo} />
           <main>
             <Hero scrollTo={scrollTo} />
-            <Marquee />
             <About />
             <Research />
             <Teaching />

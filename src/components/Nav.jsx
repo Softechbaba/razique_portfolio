@@ -52,7 +52,7 @@ export default function Nav({ theme, toggleTheme, scrollTo }) {
       >
         <div className="container nav-inner">
           <a href="#top" className="brand" onClick={(e) => go(e, 'top')}>
-            <span className="brand-mark">RA</span>
+            <span className="brand-mark">DRA</span>
             <span>Dr. Razique Anwar</span>
           </a>
           <ul className="nav-links">
