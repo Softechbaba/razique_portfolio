@@ -568,6 +568,7 @@ section {
   height: 100%;
   object-fit: cover;
   transform: scale(1.12);
+  transform-origin: 50% 15%;
 }
 .portrait::after {
   content: '';
